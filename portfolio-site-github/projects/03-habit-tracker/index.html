@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Трекер привычек</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .app {
+      background: #ffffff;
+      max-width: 580px;
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      padding: 2rem 1.8rem 1.8rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 1.8rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1rem;
+      background: #f1f5f9;
+      border-radius: 18px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .stat-item {
+      flex: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0f172a;
+    }
+
+    .stat-value.level {
+      color: #3b82f6;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .add-form input {
+      flex: 1;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+      background: #ffffff;
+      color: #1e293b;
+    }
+
+    .add-form input:focus {
+      border-color: #3b82f6;
+    }
+
+    .add-form input::placeholder {
+      color: #94a3b8;
+    }
+
+    .add-form select {
+      padding: 0 0.8rem;
+      font-size: 0.95rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      outline: none;
+      background: #ffffff;
+      color: #1e293b;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .add-form select:focus {
+      border-color: #3b82f6;
+    }
+
+    .add-form button {
+      background: #3b82f6;
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0 1.4rem;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+      white-space: nowrap;
+    }
+
+    .add-form button:hover {
+      background: #2563eb;
+    }
+
+    .add-form button:active {
+      transform: scale(0.97);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .filter-btn {
+      flex: 1;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .filter-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .filter-btn.active {
+      background: #3b82f6;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .habits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    /* Анимация растворения списка перед очисткой */
+    .habits-list.fading-out .habit-item {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.9rem 1rem;
+      background: #f8fafc;
+      border-radius: 16px;
+      border: 1px solid #eef2f6;
+      transition: background 0.15s;
+    }
+
+    .habit-item.done {
+      background: #f0fdf4;
+      border-color: #dcfce7;
+    }
+
+    .habit-title {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 500;
+      word-break: break-word;
+      color: #0f172a;
+    }
+
+    .habit-item.done .habit-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .habit-xp-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 0.25rem 0.6rem;
+      border-radius: 30px;
+      white-space: nowrap;
+    }
+
+    .habit-item.done .habit-xp-badge {
+      background: #bbf7d0;
+      color: #166534;
+    }
+
+    .action-btn {
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+    }
+
+    .action-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .action-btn:active {
+      transform: scale(0.94);
+    }
+
+    .action-btn.toggle.done {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    .action-btn.toggle.done:hover {
+      background: #16a34a;
+    }
+
+    @keyframes pop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.35); }
+      70%  { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+
+    .action-btn.toggle.just-done {
+      animation: pop 0.35s ease-out;
+    }
+
+    .action-btn.delete {
+      color: #ef4444;
+      border-color: #fee2e2;
+    }
+
+    .action-btn.delete:hover {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .empty-message {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      border: 2px dashed #e2e8f0;
+      border-radius: 18px;
+    }
+
+    /* Кнопка «Очистить всё» */
+    .clear-bar {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .clear-btn {
+      background: #ffffff;
+      color: #ef4444;
+      border: 2px solid #fee2e2;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.05s;
+    }
+
+    .clear-btn:hover {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .clear-btn:active {
+      transform: scale(0.96);
+    }
+
+    .clear-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Вспышка и состояние «Очищено» */
+    @keyframes flash {
+      0%   { background: #ef4444; color: #ffffff; border-color: #ef4444; }
+      100% { background: #ffffff; color: #ef4444; border-color: #fee2e2; }
+    }
+
+    .clear-btn.flash {
+      animation: flash 0.5s ease-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-4px); }
+      75%      { transform: translateX(4px); }
+    }
+
+    .clear-btn.shake {
+      animation: shake 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Трекер привычек</h1>
+    <p class="subhead">Отмечай выполнение и копи опыт</p>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-label">Опыт (XP)</div>
+        <div class="stat-value" id="xpDisplay">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Уровень</div>
+        <div class="stat-value level" id="levelDisplay">1</div>
+      </div>
+    </div>
+
+    <div class="add-form">
+      <input
+        type="text"
+        id="habitInput"
+        placeholder="Например: Пить воду"
+        maxlength="80"
+        autocomplete="off"
+      />
+      <select id="habitDifficulty" title="Сложность">
+        <option value="5">Легко (+5)</option>
+        <option value="10" selected>Средне (+10)</option>
+        <option value="20">Сложно (+20)</option>
+      </select>
+      <button id="addBtn" type="button">Добавить</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all" type="button">Все</button>
+      <button class="filter-btn" data-filter="active" type="button">Активные</button>
+      <button class="filter-btn" data-filter="done" type="button">Выполненные</button>
+    </div>
+
+    <ul class="habits-list" id="habitsList"></ul>
+
+    <div class="clear-bar">
+      <button class="clear-btn" id="clearBtn" type="button">Очистить всё</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Данные ----------
+    let habits = [];
+    let nextId = 1;
+    let totalXp = 0;
+    let currentFilter = 'all';
+
+    const STORAGE_KEY_HABITS = 'habits';
+    const STORAGE_KEY_XP = 'xp';
+    const BACKUP_KEY = 'habits_backup';
+
+    // ---------- DOM-элементы ----------
+    const habitInput = document.getElementById('habitInput');
+    const habitDifficulty = document.getElementById('habitDifficulty');
+    const addBtn = document.getElementById('addBtn');
+    const habitsList = document.getElementById('habitsList');
+    const xpDisplay = document.getElementById('xpDisplay');
+    const levelDisplay = document.getElementById('levelDisplay');
+    const filterBar = document.getElementById('filterBar');
+    const clearBtn = document.getElementById('clearBtn');
+
+    // ---------- Доступность localStorage ----------
+    function isStorageAvailable() {
+      try {
+        const testKey = '__storage_test__';
+        window.localStorage.setItem(testKey, '1');
+        window.localStorage.removeItem(testKey);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    const storageAvailable = isStorageAvailable();
+
+    // ---------- Проверка записи ----------
+    function isValidHabit(item) {
+      if (item === null || typeof item !== 'object' || Array.isArray(item)) return false;
+      if (typeof item.id !== 'number' || !Number.isFinite(item.id)) return false;
+      if (typeof item.title !== 'string') return false;
+      const t = item.title.trim();
+      if (t.length < 1 || t.length > 80) return false;
+      if (typeof item.xp !== 'number' || !Number.isFinite(item.xp) || item.xp <= 0) return false;
+      if (typeof item.done !== 'boolean') return false;
+      return true;
+    }
+
+    // ---------- Загрузка ----------
+    function loadHabits() {
+      if (!storageAvailable) {
+        habits = [];
+        return;
+      }
+
+      let raw = null;
+      try {
+        raw = window.localStorage.getItem(STORAGE_KEY_HABITS);
+      } catch (e) {
+        console.warn('Не удалось прочитать habits из localStorage:', e);
+        habits = [];
+        return;
+      }
+
+      if (raw === null) {
+        habits = [];
+        return;
+      }
+
+      let parsed = null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (e) {
+        try { window.localStorage.setItem(BACKUP_KEY, raw); }
+        catch (backupErr) { console.warn('Не удалось сохранить backup:', backupErr); }
+        alert('Данные привычек повреждены. Исходная строка сохранена в habits_backup. Начинаем с пустого списка.');
+        habits = [];
+        return;
+      }
+
+      if (!Array.isArray(parsed)) {
+        try { window.localStorage.setItem(BACKUP_KEY, raw); }
+        catch (backupErr) { console.warn('Не удалось сохранить backup:', backupErr); }
+        alert('Сохранённые привычки имеют неверный формат (не массив). Исходные данные сохранены в habits_backup. Начинаем с пустого списка.');
+        habits = [];
+        return;
+      }
+
+      const valid = [];
+      for (const item of parsed) {
+        if (isValidHabit(item)) {
+          valid.push({
+            id: item.id,
+            title: item.title.trim(),
+            xp: item.xp,
+            done: item.done,
+          });
+        }
+      }
+      habits = valid;
+
+      let maxId = 0;
+      for (const h of habits) {
+        if (h.id > maxId) maxId = h.id;
+      }
+      nextId = maxId + 1;
+    }
+
+    function computeExpectedXp(list) {
+      let expected = 0;
+      for (const h of list) {
+        if (h.done) expected += h.xp;
+      }
+      return expected;
+    }
+
+    function loadXp(list) {
+      const expected = computeExpectedXp(list);
+
+      if (!storageAvailable) { totalXp = expected; return; }
+
+      let raw = null;
+      try {
+        raw = window.localStorage.getItem(STORAGE_KEY_XP);
+      } catch (e) {
+        console.warn('Не удалось прочитать xp:', e);
+        totalXp = expected;
+        return;
+      }
+
+      if (raw === null) { totalXp = expected; return; }
+
+      let parsed = null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (e) {
+        console.warn('Сохранённый xp повреждён, восстанавливаем из списка привычек.');
+        totalXp = expected;
+        return;
+      }
+
+      if (typeof parsed !== 'number' || !Number.isFinite(parsed)) {
+        console.warn('Сохранённый xp не число, восстанавливаем из списка привычек.');
+        totalXp = expected;
+        return;
+      }
+
+      if (parsed !== expected) {
+        console.warn('Сохранённый xp (' + parsed + ') не совпадает с суммой по привычкам (' + expected + '). Используем пересчитанное значение.');
+        totalXp = expected;
+        return;
+      }
+
+      totalXp = parsed;
+    }
+
+    // ---------- Сохранение ----------
+    function saveData() {
+      if (!storageAvailable) {
+        console.warn('localStorage недоступен. Изменения остаются только в памяти.');
+        return false;
+      }
+      try {
+        window.localStorage.setItem(STORAGE_KEY_HABITS, JSON.stringify(habits));
+        window.localStorage.setItem(STORAGE_KEY_XP, JSON.stringify(totalXp));
+        return true;
+      } catch (e) {
+        console.warn('Не удалось сохранить данные:', e);
+        alert('Не удалось сохранить данные. Изменения остаются только в памяти до перезагрузки страницы.');
+        return false;
+      }
+    }
+
+    // ---------- Логика ----------
+    function getLevel() {
+      return 1 + Math.floor(totalXp / 100);
+    }
+
+    function addHabit(title, xp) {
+      const trimmed = title.trim();
+      if (trimmed.length < 1 || trimmed.length > 80) return false;
+      if (typeof xp !== 'number' || !Number.isFinite(xp) || xp <= 0) return false;
+
+      const habit = {
+        id: nextId++,
+        title: trimmed,
+        xp: xp,
+        done: false,
+      };
+
+      habits.push(habit);
+      saveData();
+      renderHabits();
+      return true;
+    }
+
+    function toggleHabit(id) {
+      const habit = habits.find(h => h.id === id);
+      if (!habit) return false;
+
+      if (!habit.done) {
+        habit.done = true;
+        totalXp += habit.xp;
+      } else {
+        habit.done = false;
+        totalXp -= habit.xp;
+      }
+
+      saveData();
+      renderHabits();
+      return habit.done;
+    }
+
+    function deleteHabit(id) {
+      const index = habits.findIndex(h => h.id === id);
+      if (index === -1) return;
+
+      const habit = habits[index];
+      if (habit.done) totalXp -= habit.xp;
+
+      habits.splice(index, 1);
+      saveData();
+      renderHabits();
+    }
+
+    /**
+     * Очищает все привычки и XP.
+     * localStorage.clear() не вызывается — трогаем только свои ключи.
+     * habits_backup остаётся нетронутым.
+     */
+    function clearAll() {
+      habits = [];
+      nextId = 1;
+      totalXp = 0;
+      currentFilter = 'all';
+
+      // сбросим подсветку фильтра
+      filterBar.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === 'all');
+      });
+
+      saveData();
+      renderHabits();
+    }
+
+    function getVisibleHabits() {
+      if (currentFilter === 'active') return habits.filter(h => !h.done);
+      if (currentFilter === 'done')   return habits.filter(h => h.done);
+      return habits;
+    }
+
+    function renderHabits(animateId) {
+      xpDisplay.textContent = totalXp;
+      levelDisplay.textContent = getLevel();
+
+      habitsList.innerHTML = '';
+
+      const visible = getVisibleHabits();
+
+      if (visible.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'empty-message';
+        empty.textContent = habits.length === 0
+          ? 'Пока нет привычек. Добавь первую!'
+          : 'В этом фильтре пока пусто.';
+        habitsList.appendChild(empty);
+        return;
+      }
+
+      visible.forEach(habit => {
+        const li = document.createElement('li');
+        li.className = 'habit-item' + (habit.done ? ' done' : '');
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'habit-title';
+        titleSpan.textContent = habit.title;
+
+        const xpBadge = document.createElement('span');
+        xpBadge.className = 'habit-xp-badge';
+        xpBadge.textContent = '+' + habit.xp + ' XP';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'action-btn toggle' + (habit.done ? ' done' : '');
+        if (animateId === habit.id && habit.done) {
+          toggleBtn.classList.add('just-done');
+        }
+        toggleBtn.textContent = habit.done ? '✓' : '○';
+        toggleBtn.title = habit.done ? 'Снять отметку' : 'Выполнить';
+        toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const justDone = toggleHabit(habit.id);
+          if (justDone) renderHabits(habit.id);
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'action-btn delete';
+        deleteBtn.textContent = '✕';
+        deleteBtn.title = 'Удалить';
+        deleteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteHabit(habit.id);
+        });
+
+        li.appendChild(titleSpan);
+        li.appendChild(xpBadge);
+        li.appendChild(toggleBtn);
+        li.appendChild(deleteBtn);
+
+        habitsList.appendChild(li);
+      });
+    }
+
+    // ---------- Обработчики ----------
+    addBtn.addEventListener('click', () => {
+      const title = habitInput.value;
+      const xp = Number(habitDifficulty.value);
+      const success = addHabit(title, xp);
+      if (success) {
+        habitInput.value = '';
+        habitInput.focus();
+      } else {
+        alert('Название должно содержать от 1 до 80 символов (без учёта пробелов по краям).');
+      }
+    });
+
+    habitInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addBtn.click();
+    });
+
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      filterBar.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b === btn);
+      });
+      renderHabits();
+    });
+
+    /**
+     * Клик по «Очистить всё».
+     * Если список пуст — коротко «встряхнём» кнопку и выйдем.
+     * Иначе спрашиваем подтверждение, плавно гасим список и очищаем данные.
+     */
+    clearBtn.addEventListener('click', () => {
+      // нечего очищать
+      if (habits.length === 0 && totalXp === 0) {
+        clearBtn.classList.remove('shake');
+        // форсируем reflow, чтобы анимация проигралась повторно
+        void clearBtn.offsetWidth;
+        clearBtn.classList.add('shake');
+        return;
+      }
+
+      const ok = window.confirm('Удалить все привычки и обнулить опыт? Действие нельзя отменить.');
+      if (!ok) return;
+
+      clearBtn.disabled = true;
+
+      // фаза 1: плавно гасим список
+      habitsList.classList.add('fading-out');
+
+      // фаза 2: через 300 мс чистим данные и показываем вспышку на кнопке
+      setTimeout(() => {
+        habitsList.classList.remove('fading-out');
+        clearAll();
+
+        clearBtn.classList.remove('flash');
+        void clearBtn.offsetWidth;
+        clearBtn.classList.add('flash');
+
+        // короткая надпись «Очищено»
+        const originalText = clearBtn.textContent;
+        clearBtn.textContent = 'Очищено ✓';
+        setTimeout(() => {
+          clearBtn.textContent = originalText;
+          clearBtn.disabled = false;
+          clearBtn.classList.remove('flash');
+        }, 700);
+      }, 300);
+    });
+
+    // ---------- Загрузка и первая отрисовка ----------
+    loadHabits();
+    loadXp(habits);
+    renderHabits();
+  </script>
+</body>
+</html>

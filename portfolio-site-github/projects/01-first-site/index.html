@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Делает сайт адаптивным для телефона -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Михаил Густомясов — AI-разработчик</title>
+
+    <style>
+        /* =========================
+           CSS — оформление сайта
+           ========================= */
+.top-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--accent);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: 0.3s;
+}
+
+.top-button.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.top-button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-4px);
+}
+        :root {
+            --bg-color: #f5f7fb;
+            --second-bg: #ffffff;
+            --text-color: #151821;
+            --second-text: #667085;
+            --accent: #FFB366;
+           --accent-hover: #FF8C42;
+            --card-bg: #ffffff;
+            --border-color: #e6e8ef;
+            --shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        body.dark {
+            --bg-color: #0f1117;
+            --second-bg: #171a22;
+            --text-color: #f4f4f5;
+            --second-text: #a6adbb;
+            --card-bg: #171a22;
+            --border-color: #292d38;
+            --shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition:
+                background 0.3s ease,
+                color 0.3s ease;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: 0 auto;
+        }
+
+        /* Навигация */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: color-mix(in srgb, var(--bg-color) 90%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        nav {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+    font-size: 22px;
+    font-weight: bold;
+
+    background: linear-gradient(135deg, #FF8C42, #FFD166);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Кнопка темы */
+
+        .theme-button {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+       .theme-button:hover {
+    transform: translateY(-2px) rotate(180deg);
+}
+
+        /* Первый экран */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Декоративное пятно */
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: var(--accent);
+            filter: blur(180px);
+            opacity: 0.13;
+            right: -200px;
+            top: 100px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            position: relative;
+            z-index: 1;
+            animation: showHero 0.8s ease;
+        }
+
+        /* Фотография на первом экране */
+        .hero-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .hero-photo {
+            width: 210px;
+            height: 210px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--accent);
+            box-shadow:
+                0 0 0 8px rgba(255, 179, 102, 0.12),
+                0 0 35px rgba(255, 179, 102, 0.35);
+            animation: photoFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes photoFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .hello {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 82px);
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 4vw, 30px);
+            font-weight: 500;
+            color: var(--second-text);
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 620px;
+            color: var(--second-text);
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        .primary-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+           box-shadow: 0 10px 25px rgba(255, 140, 66, 0.3);
+        }
+
+        /* Общие настройки секций */
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 45px);
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            max-width: 700px;
+            color: var(--second-text);
+            font-size: 17px;
+            margin-bottom: 45px;
+        }
+
+        /* Обо мне */
+
+        .about {
+            background: var(--second-bg);
+        }
+
+        .about-box {
+            max-width: 800px;
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+        }
+
+        .about-box p {
+            color: var(--second-text);
+            font-size: 17px;
+        }
+
+        /* Карточки */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+    .card:hover {
+    transform: translateY(-7px);
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.10),
+        0 0 25px rgba(255, 179, 102, 0.15);
+    border-color: var(--accent);
+}
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: rgba(108, 99, 255, 0.12);
+            font-size: 28px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .card p {
+            color: var(--second-text);
+        }
+
+        /* Проекты */
+
+        .projects {
+            background: var(--second-bg);
+        }
+
+        .project-card {
+            max-width: 500px;
+            padding: 35px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            background: var(--card-bg);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .project-label {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(108, 99, 255, 0.12);
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: var(--second-text);
+        }
+
+        /* Контакты */
+
+        .contacts {
+            text-align: center;
+        }
+
+        .contacts .section-description {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-link {
+            padding: 12px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-color);
+            background: var(--card-bg);
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+.contact-popup {
+    position: fixed;
+
+    /* Располагаем плашку по центру */
+    left: 50%;
+    bottom: 90px;
+
+    /* Центрируем относительно середины экрана */
+    transform: translateX(-50%) translateY(30px);
+
+    width: 280px;
+    padding: 18px 22px;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: 0.3s ease;
+
+    z-index: 2000;
+}
+
+.contact-popup.active {
+    opacity: 1;
+
+    /* Плашка появляется снизу и остаётся по центру */
+    transform: translateX(-50%) translateY(0);
+
+    pointer-events: auto;
+}
+
+.contact-popup h3 {
+    margin-bottom: 10px;
+}
+
+.contact-popup p {
+    color: var(--second-text);
+    word-break: break-word;
+}
+
+.close-popup {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+
+    border: none;
+    background: none;
+
+    color: var(--second-text);
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+.close-popup:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 768px) {
+    .contact-popup {
+        left: 50%;
+        bottom: 80px;
+
+        width: calc(100% - 40px);
+        max-width: 280px;
+
+        transform: translateX(-50%) translateY(30px);
+    }
+
+    .contact-popup.active {
+        transform: translateX(-50%) translateY(0);
+    }
+}
+        /* Подвал */
+
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--second-text);
+            font-size: 14px;
+        }
+
+        /* Анимация первого экрана */
+
+        @keyframes showHero {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Анимация блоков при прокрутке */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           Адаптация для телефона
+           ========================= */
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-inner {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-photo {
+                width: 190px;
+                height: 190px;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .about-box {
+                padding: 25px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-link {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HTML — структура сайта
+         ========================= -->
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">GM.</div>
+
+                <div class="nav-right">
+
+                    <ul class="nav-links">
+                        <li><a href="#about">Обо мне</a></li>
+                        <li><a href="#skills">Цели</a></li>
+                        <li><a href="#projects">Проекты</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+
+                    <button
+                        class="theme-button"
+                        id="themeButton"
+                        aria-label="Переключить тему"
+                    >
+                        🌙
+                    </button>
+
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Первый экран -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="container">
+
+                <div class="hero-inner">
+
+                    <div class="hero-content">
+
+                        <span class="hello">Привет! 👋 Меня зовут</span>
+
+                    <h1>Михаил Густомясов</h1>
+
+                    <h2>Начинающий AI-разработчик</h2>
+
+                    <p>
+                        Я начинаю свой путь в программировании при помощи вайбкодинга,
+                        изучаю современные технологии и хочу научиться
+                        создавать полезные сайты, Telegram-ботов
+                        и приложения с искусственным интеллектом.
+                    </p>
+
+                    <a href="#projects" class="primary-button">
+                        Мои проекты ↓
+                    </a>
+
+                    </div>
+
+                    <img
+                        class="hero-photo"
+                        src="photo.jpg"
+                        alt="Моя фотография"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Обо мне -->
+
+        <section class="about" id="about">
+
+            <div class="container reveal">
+
+                <h2 class="section-title">Обо мне</h2>
+
+                <p class="section-description">
+                    Немного информации обо мне и о том,
+                    почему я начал заниматься программированием.
+                </p>
+
+                <div class="about-box">
+
+                    <p>
+                        Я начинающий разработчик и сейчас изучаю основы
+                        HTML, CSS и JavaScript. Мне интересно направление
+                        искусственного интеллекта и современные цифровые
+                        технологии. Моя цель — научиться при помощи вайбкодинга
+                        создавать настоящие проекты и постепенно
+                        развиваться в программировании.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Что хочу создавать -->
+
+        <section id="skills">
+
+            <div class="container reveal">
+
+                <h2 class="section-title">
+                    Что я хочу научиться создавать
+                </h2>
+
+                <p class="section-description">
+                    Три направления, которые мне особенно интересны.
+                </p>
+
+                <div class="cards">
+
+                    <article class="card">
+
+                        <div class="card-icon">🌐</div>
+
+                        <h3>Сайты</h3>
+
+                        <p>
+                            Современные, красивые и удобные сайты,
+                            которые хорошо работают на компьютерах
+                            и смартфонах.
+                        </p>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-icon">🤖</div>
+
+                        <h3>AI-Telegram-боты</h3>
+
+                        <p>
+                            Полезные AI-Telegram-боты, которые умеют
+                            автоматизировать задачи с помощью нейросетей и помогать людям.
+                        </p>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-icon">✨</div>
+
+                        <h3>AI-автоматизации</h3>
+
+                        <p>
+                            Умные автоматизации с искусственным интелектом, выполняющие рутинную работу и автоматизирующие остальные процессы.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Проекты -->
+
+        <section class="projects" id="projects">
+
+            <div class="container reveal">
+
+                <h2 class="section-title">Мои проекты</h2>
+
+                <p class="section-description">
+                    Здесь постепенно будут появляться проекты,
+                    которые я создаю во время обучения.
+                </p>
+
+                <article class="project-card">
+
+                    <span class="project-label">
+                        Первый проект
+                    </span>
+
+                    <h3>Мой первый сайт</h3>
+
+                    <p>
+                        Персональный одностраничный сайт,
+                        созданный с помощью HTML, CSS
+                        и обычного JavaScript.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Контакты -->
+
+        <section class="contacts" id="contacts">
+
+            <div class="container reveal">
+
+                <h2 class="section-title">
+                    Контакты
+                </h2>
+
+                <p class="section-description">
+                     Ссылки
+                    на мои социальные сети и способы связи.
+                </p>
+
+   <div class="contact-links">
+
+    <button class="contact-link" onclick="showContact('email')">
+        ✉️ Email
+    </button>
+
+    <button class="contact-link" onclick="showContact('telegram')">
+        ✈️ Telegram
+    </button>
+
+    <button class="contact-link" onclick="showContact('github')">
+        💻 GitHub
+    </button>
+
+</div>
+
+<!-- Плашка с информацией -->
+<div id="contactPopup" class="contact-popup">
+    <button class="close-popup" onclick="closeContact()">×</button>
+
+    <h3 id="popupTitle">Мои контакты</h3>
+
+    <p id="popupText"></p>
+</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<button id="topButton" class="top-button">↑</button>
+    <footer>
+
+        <div class="container">
+
+            <p>
+                © <span id="year"></span>
+                Михаил Густомясов. Мой первый сайт.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script>
+        /* =========================
+           JavaScript — логика сайта
+           ========================= */
+
+        // Находим кнопку переключения темы
+        const themeButton = document.getElementById("themeButton");
+
+        // При нажатии выполняем функцию
+        themeButton.addEventListener("click", function () {
+
+            // Добавляем или убираем класс dark
+            document.body.classList.toggle("dark");
+
+            // Проверяем, включена ли тёмная тема
+            if (document.body.classList.contains("dark")) {
+
+                themeButton.textContent = "☀️";
+
+            } else {
+
+                themeButton.textContent = "🌙";
+
+            }
+
+        });
+
+        /* Анимация блоков при прокрутке */
+
+        const elements = document.querySelectorAll(".reveal");
+
+        function revealElements() {
+
+            const screenHeight = window.innerHeight;
+
+            elements.forEach(function (element) {
+
+                const elementPosition =
+                    element.getBoundingClientRect().top;
+
+                if (elementPosition < screenHeight - 100) {
+
+                    element.classList.add("active");
+
+                }
+
+            });
+
+        }
+
+        // Запускаем при прокрутке
+        window.addEventListener("scroll", revealElements);
+
+        // Запускаем сразу после открытия страницы
+        revealElements();
+
+        /* Автоматически устанавливаем текущий год */
+
+        const year = document.getElementById("year");
+
+        year.textContent = new Date().getFullYear();
+function showContact(type) {
+
+    const popup = document.getElementById("contactPopup");
+    const title = document.getElementById("popupTitle");
+    const text = document.getElementById("popupText");
+
+    if (type === "email") {
+        title.textContent = "Мой Email";
+        text.textContent = "make911gtrmoney@gmail.com";
+    }
+
+    if (type === "telegram") {
+        title.textContent = "Мой Telegram";
+        text.textContent = "@reklama1manager";
+    }
+
+    if (type === "github") {
+        title.textContent = "Мой GitHub";
+        text.textContent = "github.com/misha2010gusto-posledovatel";
+    }
+
+    popup.classList.add("active");
+}
+
+function closeContact() {
+
+    const popup = document.getElementById("contactPopup");
+
+    popup.classList.remove("active");
+}
+const topButton = document.getElementById("topButton");
+
+window.addEventListener("scroll", function () {
+
+    if (window.scrollY > 400) {
+        topButton.classList.add("active");
+    } else {
+        topButton.classList.remove("active");
+    }
+
+});
+
+topButton.addEventListener("click", function () {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+    </script>
+
+</body>
+</html>

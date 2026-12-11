@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Слот для будущего проекта</title>
+  <desc id="desc">Схематичная заглушка с пунктирной рамкой и знаком плюс.</desc>
+
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#c6bdae" fill-opacity=".55"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="#faf7f0"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+
+  <rect x="55" y="55" width="690" height="390" rx="24" fill="#f3efe7" stroke="#c6bdae" stroke-width="2" stroke-dasharray="10 10"/>
+
+  <circle cx="400" cy="220" r="54" fill="#fffdf9" stroke="#dcd5c8"/>
+  <path d="M400 195v50M375 220h50" fill="none" stroke="#e9682b" stroke-width="4" stroke-linecap="round"/>
+
+  <text x="400" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#3c372e">Место для следующего проекта</text>
+  <text x="400" y="342" text-anchor="middle" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#716b5f">СКРИНШОТ · СТЕК · НАВЫКИ · ССЫЛКИ</text>
+
+  <text x="86" y="104" font-family="Consolas, monospace" font-size="11" fill="#e9682b">ПЛАН / 03—05</text>
+  <text x="714" y="104" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#716b5f">2026</text>
+</svg>

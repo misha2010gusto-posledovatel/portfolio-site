@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Первая версия персонального сайта</title>
+  <desc id="desc">Светлая одностраничная страница с крупным именем, оранжевой кнопкой и тремя карточками.</desc>
+
+  <rect width="800" height="500" fill="#e9edf4"/>
+  <rect x="28" y="24" width="744" height="452" rx="18" fill="#f5f7fb"/>
+
+  <rect x="28" y="24" width="744" height="38" rx="18" fill="#ffffff"/>
+  <rect x="28" y="44" width="744" height="18" fill="#ffffff"/>
+  <circle cx="52" cy="43" r="4" fill="#ff8c42"/>
+  <circle cx="66" cy="43" r="4" fill="#d7dce6"/>
+  <circle cx="80" cy="43" r="4" fill="#d7dce6"/>
+
+  <text x="62" y="92" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ff8c42">GM.</text>
+  <text x="558" y="91" font-family="Arial, sans-serif" font-size="8" fill="#667085">Обо мне</text>
+  <text x="608" y="91" font-family="Arial, sans-serif" font-size="8" fill="#667085">Цели</text>
+  <text x="645" y="91" font-family="Arial, sans-serif" font-size="8" fill="#667085">Проекты</text>
+  <rect x="691" y="78" width="22" height="22" rx="6" fill="#ffffff" stroke="#e6e8ef"/>
+  <text x="699" y="93" font-family="Arial, sans-serif" font-size="9" fill="#151821">☾</text>
+
+  <line x1="28" y1="112" x2="772" y2="112" stroke="#e6e8ef"/>
+
+  <text x="70" y="168" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#ff8c42">Привет! 👋 Меня зовут</text>
+  <text x="68" y="219" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#151821">Михаил</text>
+  <text x="68" y="257" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#151821">Густомясов</text>
+  <text x="70" y="288" font-family="Arial, sans-serif" font-size="13" fill="#667085">Начинающий AI-разработчик</text>
+
+  <rect x="70" y="310" width="300" height="5" rx="2.5" fill="#e6e8ef"/>
+  <rect x="70" y="323" width="250" height="5" rx="2.5" fill="#e6e8ef"/>
+  <rect x="70" y="336" width="275" height="5" rx="2.5" fill="#e6e8ef"/>
+
+  <rect x="70" y="366" width="96" height="30" rx="8" fill="#ffb366"/>
+  <text x="86" y="385" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">Мои проекты ↓</text>
+
+  <circle cx="620" cy="235" r="70" fill="#ffffff" stroke="#ffb366" stroke-width="6"/>
+  <circle cx="620" cy="235" r="82" fill="none" stroke="#ffb366" stroke-opacity=".18" stroke-width="7"/>
+  <text x="620" y="249" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#151821">МГ</text>
+
+  <rect x="70" y="421" width="196" height="43" rx="10" fill="#ffffff" stroke="#e6e8ef"/>
+  <rect x="286" y="421" width="196" height="43" rx="10" fill="#ffffff" stroke="#e6e8ef"/>
+  <rect x="502" y="421" width="196" height="43" rx="10" fill="#ffffff" stroke="#e6e8ef"/>
+
+  <circle cx="92" cy="438" r="7" fill="#ffe7d6"/>
+  <rect x="108" y="434" width="52" height="4" rx="2" fill="#667085"/>
+  <rect x="108" y="443" width="82" height="3" rx="1.5" fill="#e6e8ef"/>
+
+  <circle cx="308" cy="438" r="7" fill="#ffe7d6"/>
+  <rect x="324" y="434" width="58" height="4" rx="2" fill="#667085"/>
+  <rect x="324" y="443" width="76" height="3" rx="1.5" fill="#e6e8ef"/>
+
+  <circle cx="524" cy="438" r="7" fill="#ffe7d6"/>
+  <rect x="540" y="434" width="48" height="4" rx="2" fill="#667085"/>
+  <rect x="540" y="443" width="86" height="3" rx="1.5" fill="#e6e8ef"/>
+</svg>
